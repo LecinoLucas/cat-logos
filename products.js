@@ -22,6 +22,7 @@ window.STORE = {
   entrega: "",                     // ex.: "Entregamos em Goiânia e região"
   telefone: "556232152561",        // ex.: "5562999999999" (DDI+DDD+número) para o botão Ligar
   validade: "30/11",               // aparece na página "A Pioneira": "Ofertas de Black Friday válidas até 30/11"
+  encerrada: true,                 // true = a Black acabou: o site mostra só a página de agradecimento e esconde produtos e preços. Mude para false para reabrir.
   soBlack: true,                   // true = o site mostra só a Black Friday (esconde Box Gold, Camas, Bicamas etc.). Mude para false para liberar o catálogo da loja.
   botao: "WhatsApp",      // texto do botão de WhatsApp nas ofertas (o mesmo em todas as telas)
   // Textos da capa de abertura (deixe "" para esconder uma linha)

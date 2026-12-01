@@ -206,6 +206,10 @@ function wireHomeVideos(feed){
   secs.forEach(c=>io.observe(c));
 }
 const ROUTES={
+  fim(){
+    const ig=STORE.instagram?`<a class="ghost" target="_blank" rel="noopener" href="https://instagram.com/${esc(STORE.instagram)}">Siga @${esc(STORE.instagram)}</a>`:"";
+    app.innerHTML=`<div class="view light fim"><div class="fimbox"><div class="fimlogo">${LOGO("big dk")}</div><div class="fimtag"><img src="img/etiqueta-pendurada.webp" alt="Black Friday Pioneira"></div><p class="fey">Black Friday Pioneira</p><h1>Obrigado!</h1><p class="ftxt">Foi uma das <b>maiores Black Friday</b> da Pioneira.<br>Obrigado a cada cliente que escolheu a gente.</p><span class="fhair"></span><p class="fsub">A Black Friday terminou. Fale com a gente pelo WhatsApp.</p><div class="facts"><a class="solid" target="_blank" rel="noopener" href="${wa("Olá! Vi o catálogo da Pioneira e gostaria de saber mais.")}">${WAI}Falar no WhatsApp</a>${ig}</div></div></div>`;
+  },
   home(toChoose){
     app.innerHTML=`<div class="view dark onlight">${feedHTML([],{home:true,intro:true})}<header class="over">${brand}</header></div>`;
     const feed=$(".feed"),hv=feed.closest(".view");wireIntro(feed);
@@ -238,6 +242,7 @@ const ROUTES={
   }
 };
 function route(){
+  if(STORE.encerrada){ROUTES.fim();return}
   {const h0=location.hash.replace(/^#\/?/,"").split("/");if(h0[0]==="c"&&h0[1])TRK(h0[1].indexOf("medida-")===0?"medida":"categoria",h0[1],null,true)}
   const h=location.hash.replace(/^#\/?/,"").split("/");
   if(h[0]==="categorias")ROUTES.categorias();
