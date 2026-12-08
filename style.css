@@ -740,7 +740,7 @@ a{color:inherit;text-decoration:none}
 .snow{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden}
 .snow i{position:absolute;top:-10px;border-radius:50%;background:#fff;animation:nevar linear infinite}
 @keyframes nevar{0%{transform:translate(0,-10px)}50%{transform:translate(14px,50vh)}100%{transform:translate(-6px,108vh)}}
-.rena{position:absolute;z-index:2;pointer-events:none;bottom:calc(2px + env(safe-area-inset-bottom,0px));left:0;width:78px;opacity:0;transition:opacity .6s}
+.rena{position:absolute;z-index:2;pointer-events:none;bottom:calc(0px + env(safe-area-inset-bottom,0px));left:0;width:118px;opacity:0;transition:opacity .6s}
 .natal.passou .rena{opacity:1;animation:andar 26s linear infinite}
 @keyframes andar{0%{transform:translateX(-110px)}100%{transform:translateX(calc(100vw + 20px))}}
 @media(prefers-reduced-motion:reduce){.snow i,.natal.passou .rena{animation:none}.snow{display:none}.natal.passou .rena{left:calc(50% - 48px)}}
