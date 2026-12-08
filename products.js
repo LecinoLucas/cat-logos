@@ -32,6 +32,7 @@ window.STORE = {
 };
 // Vitrine da tela inicial ("O que você procura?"): cartões com foto. cats = junta várias categorias; sem cats = categoria existente.
 window.VITRINE = [
+  {key:"colchao",name:"Colchões",cover:"natal-colchao-box-presidencially-queen.jpg",pos:"50% 40%"},
   {key:"cabeceiras",name:"Cabeceiras",cover:"natal-cabeceira-dueto-queen.jpg",pos:"50% 30%"},
   {key:"camas",name:"Camas",cover:"natal-molas-bicama-cabeceira-solteirao.jpg",pos:"50% 40%"}
 ];
@@ -68,5 +69,6 @@ window.CATEGORIES = [
 ];
 window.PRODUCTS = [
   {cat:"cabeceiras",top:true,img:"natal-cabeceira-dueto-queen.jpg",pbf:.41,med:["queen"],leg:"Cabeceira Dueto Linho Bege Real · Queen",preco:"R$ 699 no Pix",name:"Cabeceira Dueto Linho Bege Real Queen"},
-  {cat:"camas",top:true,img:"natal-molas-bicama-cabeceira-solteirao.jpg",pbf:.41,med:["solteirao"],leg:"Colchão de molas + Bicama + Cabeceira · Solteirão",preco:"R$ 3.349 no Pix",name:"Colchão de molas + Bicama + Cabeceira Solteirão"}
+  {cat:"camas",top:true,img:"natal-molas-bicama-cabeceira-solteirao.jpg",pbf:.41,med:["solteirao"],leg:"Colchão de molas + Bicama + Cabeceira · Solteirão",preco:"R$ 3.349 no Pix",name:"Colchão de molas + Bicama + Cabeceira Solteirão"},
+  {cat:"colchao",top:true,img:"natal-colchao-box-presidencially-queen.jpg",pbf:.41,med:["queen"],leg:"Colchão + Box Presidencially Ice · Queen",preco:"R$ 4.693 no Pix",name:"Colchão + Box Presidencially Ice Queen"}
 ];
