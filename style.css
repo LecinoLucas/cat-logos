@@ -710,3 +710,10 @@ a{color:inherit;text-decoration:none}
 @keyframes selopulse{0%,100%{transform:scale(1);box-shadow:0 10px 22px -8px #000c,0 0 0 2px #ffffffaa,0 0 0 0 var(--glow)}
   50%{transform:scale(1.07);box-shadow:0 10px 22px -8px #000c,0 0 0 2px #ffffffaa,0 0 20px 6px var(--glow)}}
 @media(prefers-reduced-motion:reduce){.selo,.selo.mini{animation:none}}
+
+/* ═══ Natal: cartão vinho (fração da arte por produto) e capa em vídeo ═══ */
+.car .slide .frame.pn{--B:calc(var(--W)*16/9*var(--pbf,.375))}
+.card.natalcap{padding:0!important;display:block!important;background:#3a0a14;position:relative}
+.natalcap video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.natalcap .ncue{position:absolute;right:22px;bottom:calc(30px + env(safe-area-inset-bottom,0px));color:#f3d9a0;opacity:.9;filter:drop-shadow(0 2px 8px #000a)}
+.natalcap .ncue svg{display:block;margin:6px auto 0;animation:bobsvg 1.6s ease-in-out infinite}

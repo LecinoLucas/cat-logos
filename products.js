@@ -21,22 +21,19 @@ window.STORE = {
   horario: "",                     // ex.: "Seg a Sex 8h–18h · Sáb 8h–13h"
   entrega: "",                     // ex.: "Entregamos em Goiânia e região"
   telefone: "556232152561",        // ex.: "5562999999999" (DDI+DDD+número) para o botão Ligar
-  validade: "30/11",               // aparece na página "A Pioneira": "Ofertas de Black Friday válidas até 30/11"
-  soBlack: true,                   // true = o site mostra só a Black Friday (esconde Box Gold, Camas, Bicamas etc.). Mude para false para liberar o catálogo da loja.
+  validade: "31/12",               // aparece na página "A Pioneira": "Ofertas de Black Friday válidas até 30/11"
+  soBlack: false,                   // true = o site mostra só a Black Friday (esconde Box Gold, Camas, Bicamas etc.). Mude para false para liberar o catálogo da loja.
   botao: "WhatsApp",      // texto do botão de WhatsApp nas ofertas (o mesmo em todas as telas)
   // Textos da capa de abertura (deixe "" para esconder uma linha)
-  periodo: "De 01 a 30 de novembro",
-  destaque: "Até 60% off",           // o número antes do % conta de 0 até ele quando a página abre
-  subtitulo: "O conforto que você ama com o preço que **não volta mais.**"   // **texto** = destaque em azul
+  periodo: "Natal Pioneira 2026",
+  destaque: "",
+  capaVideo: "natal-capa.mp4",   // vídeo da capa (img/ofertas/)
+  subtitulo: ""
 };
 // Vitrine da tela inicial ("O que você procura?"): cartões com foto. cats = junta várias categorias; sem cats = categoria existente.
 window.VITRINE = [
-  {key:"v-box",name:"Box Baú",cats:["box-bau","colchao-bau"],cover:"box-queen.jpg",pos:"50% 30%"},
-  {key:"colchao",name:"Colchões",cover:"kingkoil-queen.jpg",pos:"50% 40%"},
-  {key:"v-camas",name:"Camas",cats:["camas","tricama","cabeceiras"],cover:"bicama-solteiro.jpg",pos:"50% 40%"},
-  {key:"cama-posta",name:"Roupas de cama",cover:"coord-azul-solteiro.jpg",pos:"50% 40%"},
-  {key:"mesas",name:"Mesas de cabeceira",cover:"mesa-mh5405.jpg",pos:"50% 45%"},
-  {key:"travesseiros",name:"Travesseiros",cover:"travesseiro-pluma.jpg",pos:"50% 40%"}
+  {key:"cabeceiras",name:"Cabeceiras",cover:"natal-cabeceira-dueto-queen.jpg",pos:"50% 30%"},
+  {key:"camas",name:"Camas",cover:"natal-molas-bicama-cabeceira-solteirao.jpg",pos:"50% 40%"}
 ];
 window.CATEGORIES = [
   // group: título da seção na tela de categorias. Sem "cover" = categoria sem fotos ainda (aparece como "Em breve").
@@ -70,119 +67,6 @@ window.CATEGORIES = [
   {group:"Complementos",key:"protetores",name:"Protetores"}
 ];
 window.PRODUCTS = [
-  // ── Bicamas (catálogo da loja) ──
-  {cat:"bicamas-loja",loja:true,img:"bicamas-01.jpg",name:"Bicama",ratio:"1280/1280"},
-  {cat:"bicamas-loja",loja:true,img:"bicamas-02.jpg",name:"Bicama",ratio:"1280/1280"},
-  {cat:"bicamas-loja",loja:true,img:"bicamas-03.jpg",name:"Bicama",ratio:"768/1024"},
-  {cat:"bicamas-loja",loja:true,img:"bicamas-04.jpg",name:"Bicama",ratio:"768/1024"},
-  {cat:"bicamas-loja",loja:true,img:"bicamas-05.jpg",name:"Bicama",ratio:"769/1024"},
-  {cat:"bicamas-loja",loja:true,img:"bicamas-06.jpg",name:"Bicama",ratio:"769/1024"},
-  {cat:"bicamas-loja",loja:true,img:"bicamas-07.jpg",name:"Bicama",ratio:"769/1024"},
-  {cat:"bicamas-loja",loja:true,img:"bicamas-08.jpg",name:"Bicama",ratio:"769/1024"},
-  {cat:"bicamas-loja",loja:true,img:"bicamas-09.jpg",name:"Bicama",ratio:"819/1024"},
-  {cat:"bicamas-loja",loja:true,img:"bicamas-10.jpg",name:"Bicama",ratio:"540/675"},
-  {cat:"bicamas-loja",loja:true,img:"bicamas-11.jpg",name:"Bicama",ratio:"540/675"},
-  {cat:"bicamas-loja",loja:true,img:"bicamas-12.jpg",name:"Bicama",pos:"50% 60%"},
-  // ── Camas (catálogo da loja) ──
-  {cat:"camas-loja",loja:true,img:"camas-01.jpg",name:"Cama",ratio:"960/1280"},
-  {cat:"camas-loja",loja:true,img:"camas-02.jpg",name:"Cama",ratio:"1528/1528"},
-  {cat:"camas-loja",loja:true,img:"camas-03.jpg",name:"Cama",ratio:"1599/1599"},
-  {cat:"camas-loja",loja:true,img:"camas-04.jpg",name:"Cama",ratio:"1600/1600"},
-  {cat:"camas-loja",loja:true,img:"camas-05.jpg",name:"Cama",ratio:"1200/1600"},
-  {cat:"camas-loja",loja:true,img:"camas-06.jpg",name:"Cama",ratio:"1600/1600"},
-  {cat:"camas-loja",loja:true,img:"camas-07.jpg",name:"Cama"},
-  {cat:"camas-loja",loja:true,img:"camas-08.jpg",name:"Cama",ratio:"768/1024"},
-  {cat:"camas-loja",loja:true,img:"camas-09.jpg",name:"Cama",ratio:"768/1024"},
-  {cat:"camas-loja",loja:true,img:"camas-10.jpg",name:"Cama",ratio:"1280/853"},
-  {cat:"camas-loja",loja:true,img:"camas-11.jpg",name:"Cama",ratio:"1280/853"},
-  {cat:"camas-loja",loja:true,img:"camas-12.jpg",name:"Cama"},
-  // ── Box Tradicional (catálogo da loja) ──
-  {cat:"box-tradicional",loja:true,img:"box-trad-1.jpg",name:"Box Tradicional",ratio:"1080/872"},
-  {cat:"box-tradicional",loja:true,img:"box-trad-2.jpg",name:"Box Tradicional",ratio:"1080/1441"},
-  {cat:"box-tradicional",loja:true,img:"box-trad-3.jpg",name:"Box Tradicional",ratio:"1080/1442"},
-  {cat:"box-tradicional",loja:true,img:"box-trad-4.jpg",name:"Box Tradicional",ratio:"864/1920"},
-  {cat:"box-tradicional",loja:true,img:"box-trad-5.jpg",name:"Box Tradicional"},
-  // ── Box Gold (catálogo da loja) ──
-  {cat:"box-gold",loja:true,img:"box-gold-01.jpg",name:"Box Gold",ratio:"4/3"},
-  {cat:"box-gold",loja:true,img:"box-gold-02.jpg",name:"Box Gold"},
-  {cat:"box-gold",loja:true,img:"box-gold-03.jpg",name:"Box Gold"},
-  {cat:"box-gold",loja:true,img:"box-gold-04.jpg",name:"Box Gold"},
-  {cat:"box-gold",loja:true,img:"box-gold-05.jpg",name:"Box Gold",ratio:"16/9"},
-  {cat:"box-gold",loja:true,img:"box-gold-06.jpg",name:"Box Gold",ratio:"16/9"},
-  {cat:"box-gold",loja:true,img:"box-gold-07.jpg",name:"Box Gold"},
-  {cat:"box-gold",loja:true,img:"box-gold-08.jpg",name:"Box Gold"},
-  {cat:"box-gold",loja:true,img:"box-gold-09.jpg",name:"Box Gold"},
-  {cat:"box-gold",loja:true,img:"box-gold-10.jpg",name:"Box Gold"},
-  {cat:"box-gold",loja:true,img:"box-gold-11.jpg",name:"Box Gold",ratio:"1/1"},
-  {cat:"box-gold",loja:true,img:"box-gold-12.jpg",name:"Box Gold"},
-  {cat:"box-gold",loja:true,img:"box-gold-13.jpg",name:"Box Gold"},
-  {cat:"box-gold",loja:true,img:"box-gold-14.jpg",name:"Box Gold",ratio:"1/1"},
-  {cat:"box-gold",loja:true,img:"box-gold-15.jpg",name:"Box Gold",ratio:"1/1"},
-  // ── Black Friday ──
-  {cat:"box-bau",top:true,img:"box-bau-tabela.jpg",dest:true,med:["solteiro","solteirao","casal","queen","king"],leg:"Box Baú · todos os tamanhos",preco:"Solteiro ao King · a partir de R$ 999",name:"Box Baú (tabela de preços: Solteiro ao King)"},
-  {cat:"campanha",top:true,video:"video-black-esperar.mp4",img:"video-black-esperar.jpg",name:"Vídeo: Por que esperar pode sair caro?",wa:"as ofertas da Black Friday"},
-  {cat:"campanha",top:true,video:"video-black-resumo.mp4",img:"video-black-resumo.jpg",leg:"Black Friday Pioneira · até 60% off",name:"Vídeo: Black Friday Pioneira (resumo das ofertas)",wa:"as ofertas da Black Friday"},
-  {cat:"tricama",top:true,img:"tricama-promo.jpg",dest:true,keepcap:true,leg:"Tricama 3 em 1 · aço e 2 anos de garantia",preco:"10x R$ 333,87 · R$ 3.050 à vista",name:"Tricama 3 em 1 (estrutura em aço, 2 anos de garantia)"},
-  {cat:"mesas",top:true,video:"video-mesas-cabeceira.mp4",img:"video-mesas-cabeceira.jpg",leg:"Toque no modelo preferido",chips:[{t:"DIME",img:"mesa-dime.jpg"},{t:"MILETO",img:"mesa-mileto.jpg"},{t:"MH5404",img:"mesa-mh5404.jpg"},{t:"MH5405",img:"mesa-mh5405.jpg"},{t:"MH5410",img:"mesa-mh5410.jpg"},{t:"LINO",img:"mesa-lino.jpg"},{t:"MILOS",img:"mesa-milos.jpg"}],name:"Vídeo: Mesas de cabeceira",wa:"Mesas de cabeceira"},
-  {cat:"mesas",img:"mesa-dime.jpg",leg:"Consulte o valor",name:"Mesa de cabeceira DIME",back:"Todos os modelos"},
-  {cat:"mesas",img:"mesa-mileto.jpg",leg:"Consulte o valor",name:"Mesa de cabeceira MILETO",back:"Todos os modelos"},
-  {cat:"mesas",img:"mesa-mh5404.jpg",leg:"Consulte o valor",name:"Mesa de cabeceira MH5404",back:"Todos os modelos"},
-  {cat:"mesas",img:"mesa-mh5405.jpg",leg:"Consulte o valor",name:"Mesa de cabeceira MH5405",back:"Todos os modelos"},
-  {cat:"mesas",img:"mesa-mh5410.jpg",leg:"Consulte o valor",name:"Mesa de cabeceira MH5410",back:"Todos os modelos"},
-  {cat:"mesas",img:"mesa-lino.jpg",leg:"Consulte o valor",name:"Mesa de cabeceira LINO",back:"Todos os modelos"},
-  {cat:"mesas",img:"mesa-milos.jpg",leg:"Consulte o valor",name:"Mesa de cabeceira MILOS",back:"Todos os modelos"},
-  {cat:"travesseiros",top:true,img:"travesseiro-pluma.jpg",leg:"Travesseiro Toque de Pluma",preco:"R$ 19,90 no Pix",name:"Travesseiro Toque de Pluma suporte médio 50x70"},
-  {cat:"travesseiros",top:true,img:"travesseiro-visco-gel.jpg",leg:"Travesseiro Visco Gel 50 × 70",preco:"R$ 192 no Pix",name:"Travesseiro Visco Gel anti pressão refrescante 50x70 (enchimento em flocos)"},
-  {cat:"cama-posta",video:"video-coordenado-rose.mp4",img:"video-coordenado-rose.jpg",leg:"Coordenado rosê · veja de perto",name:"Vídeo: Coordenado rosê",wa:"Coordenado 5 peças rosê"},
-  {cat:"cama-posta",top:true,img:"coord-azul-solteiro.jpg",leg:"Coordenado 5 peças azul · Solteiro",preco:"R$ 299 no Pix",name:"Coordenado 5 peças azul linho toque 300 fios Solteiro"},
-  {cat:"cama-posta",top:true,img:"coord-rose-solteiro.jpg",leg:"Coordenado 5 peças rosê · Solteiro",preco:"R$ 299 no Pix",name:"Coordenado 5 peças rosê linho toque 300 fios Solteiro"},
-  {cat:"cama-posta",top:true,img:"coord3-azul-claro.jpg",leg:"Coordenado 3 peças azul claro",preco:"R$ 299 no Pix",name:"Coordenado 3 peças dupla face azul claro micropercal 200 fios Solteiro"},
-  {cat:"cama-posta",top:true,img:"coord3-rosa-antigo.jpg",leg:"Coordenado 3 peças rosa antigo",preco:"R$ 299 no Pix",name:"Coordenado 3 peças dupla face rosa antigo micropercal 200 fios Solteiro"},
-  {cat:"cama-posta",top:true,img:"colcha-dupla-face-casal-queen.jpg",med:["casal","queen"],leg:"Kit colcha dupla face 3 peças · Casal e Queen",preco:"Casal R$ 345 · Queen R$ 399 no Pix",name:"Kit colcha dupla face 3 peças (Casal e Queen, retirada na loja)"},
-  {cat:"cama-posta",top:true,img:"colcha-floral-casal.jpg",med:["casal"],leg:"Kit colcha dupla face 3 peças · Casal",preco:"R$ 349 no Pix",name:"Kit colcha dupla face 3 peças floral Casal (retirada na loja)"},
-  {cat:"camas",top:true,img:"bicama-solteiro.jpg",dest:true,leg:"Bicama de molas Solteiro",preco:"R$ 1.799 no Pix",name:"Colchão Molas Firme + Bicama de Molas Solteiro (0,88 × 1,88 m)"},
-  {cat:"camas",video:"video-bicama-molas.mp4",img:"video-bicama-molas.jpg",tags:["bicamas-loja"],leg:"Bicama de molas · veja de perto",preco:"R$ 1.299 (de R$ 1.699)",name:"Vídeo: Bicama de molas",wa:"Bicama de molas"},
-  {cat:"camas",top:true,img:"bicama-casal.jpg",leg:"Bicama de Molas Casal",preco:"R$ 2.443 no Pix",name:"Colchão Molas Firme + Bicama de Molas Casal"},
-  {cat:"camas",top:true,img:"cama-urban-queen.jpg",med:["queen"],leg:"Cama Urban Queen",preco:"R$ 1.997 no Pix",name:"Cama Urban Queen (1,58 × 1,98 m), não acompanha o colchão"},
-  {cat:"camas",top:true,img:"beauty-bicama-bege-solteirao.jpg",med:["solteirao"],leg:"Beauty + Bicama bege Solteirão",preco:"R$ 2.499 no Pix",name:"Colchão de molas firme + Cama auxiliar de molas bege Solteirão (1,08 × 1,98 m)"},
-  {cat:"camas",top:true,img:"beauty-cama-auxiliar-solteirao.jpg",med:["solteirao"],leg:"Beauty + Cama auxiliar Solteirão",preco:"R$ 2.598 no Pix",name:"Colchão de molas firme + Cama auxiliar Solteirão (1,08 × 1,98 m)"},
-  {cat:"camas",top:true,video:"video-cama-auxiliar-mostruario.mp4",img:"video-cama-auxiliar-mostruario.jpg",med:["solteiro"],selo:"Peça de mostruário",selo2:"Última unidade",leg:"Cama auxiliar molas Solteiro",preco:"x",name:"Vídeo: Cama auxiliar de molas Solteiro (mostruário)",wa:"Cama auxiliar de molas Solteiro (peça de mostruário)"},
-  {cat:"cabeceiras",top:true,img:"cabeceiras-pronta-entrega-1.jpg",lightart:true,med:["solteiro","casal","queen","king"],leg:"Cabeceiras · pronta entrega",preco:"x",name:"Cabeceiras pronta entrega (Solteiro, Casal, Queen e King)"},
-  {cat:"cabeceiras",top:true,img:"cabeceiras-pronta-entrega-2.jpg",lightart:true,med:["solteirao","casal","queen","king"],leg:"Cabeceiras · pronta entrega",preco:"x",name:"Cabeceiras pronta entrega (Solteirão, Casal, Queen e King)"},
-  {cat:"box-bau",top:true,video:"video-box-bau-qualidade.mp4",img:"video-box-bau-qualidade.jpg",name:"Vídeo: Antes de comprar um box baú, veja isso",wa:"Box Baú"},
-  {cat:"box-bau",top:true,img:"box-solteiro.jpg",leg:"Box Baú Solteiro",preco:"R$ 999",name:"Box Baú Solteiro (0,88 × 1,88 m)"},
-  {cat:"box-bau",top:true,img:"box-solteirao.jpg",leg:"Box Baú Solteirão",preco:"R$ 1.100",name:"Box Baú Solteirão (1,08 × 1,98 m)"},
-  {cat:"box-bau",top:true,img:"box-casal.jpg",leg:"Box Baú Casal",preco:"R$ 1.199",name:"Box Baú Casal (1,38 × 1,88 m)"},
-  {cat:"box-bau",top:true,img:"box-queen.jpg",leg:"Box Baú Queen",preco:"R$ 1.399",name:"Box Baú Queen (1,58 × 1,98 m)"},
-  {cat:"box-bau",top:true,img:"box-king.jpg",leg:"Box Baú King",preco:"R$ 1.899",name:"Box Baú King (1,93 × 2,03 m)"},
-  {cat:"colchao-bau",top:true,img:"molas-bau-solteiro-solteirao.jpg",dest:true,leg:"Colchão + Box Baú Solteiro e Solteirão",preco:"Solteiro R$ 2.047 · Solteirão R$ 2.494 no Pix",name:"Colchão Molas Ensacadas Macio + Box Baú (Solteiro e Solteirão)"},
-  {cat:"colchao-bau",top:true,img:"molas-bau-casal-queen.jpg",leg:"Colchão + Box Baú Casal e Queen",preco:"Casal R$ 2.690 · Queen R$ 3.285 no Pix",name:"Colchão Molas Ensacadas Macio + Box Baú (Casal e Queen)"},
-  {cat:"colchao-bau",top:true,img:"molas-bau-queen-ecoflex-2698.jpg",med:["queen"],leg:"Colchão + Box Baú Queen",preco:"R$ 2.698 no Pix",name:"Colchão Molas Ensacadas + Box Baú Queen (1,58 × 1,98 m)"},
-  {cat:"colchao-bau",top:true,img:"molas-bau-king.jpg",leg:"Colchão + Box Baú King",preco:"R$ 4.597 no Pix",name:"Colchão Molas Ensacadas + Box Baú King (1,93 × 2,03 m)"},
-  {cat:"colchao",top:true,img:"inducol-casal-box-bege.jpg",med:["casal"],tags:["inducol"],leg:"Inducol Hotelaria Casal + Box",preco:"R$ 1.449 no Pix",name:"Colchão Inducol Molas de Hotelaria Firme + Box Casal (1,38 × 1,88 m)"},
-  {cat:"colchao",top:true,img:"inducol-casal-bege.jpg",med:["casal"],tags:["inducol"],leg:"Inducol Hotelaria Casal",preco:"R$ 1.098 no Pix",name:"Colchão Inducol Molas de Hotelaria Firme Casal (1,38 × 1,88 m)"},
-  {cat:"colchao",top:true,img:"inducol-hotelaria-solteiro.jpg",med:["solteiro"],tags:["inducol"],leg:"Inducol Hotelaria Solteiro",preco:"R$ 799 no Pix",name:"Colchão Inducol Molas de Hotelaria Firme Solteiro (0,88 × 1,88 m)"},
-  {cat:"colchao",top:true,img:"hotelaria-solteiro.jpg",leg:"Colchão Hotelaria + Box Solteiro",preco:"R$ 999 no Pix",name:"Colchão Molas de Hotelaria Firme + Box Solteiro"},
-  {cat:"colchao",top:true,img:"kingkoil-solteiro.jpg",leg:"King Koil Firme Solteiro",preco:"R$ 1.398 no Pix",tags:["king-koil"],name:"Colchão King Koil Firme Solteiro"},
-  {cat:"colchao",top:true,img:"simmons-casal.jpg",leg:"Simmons Firme Casal",preco:"R$ 3.297 no Pix",tags:["simmons"],name:"Colchão Simmons Firme Casal"},
-  {cat:"colchao",top:true,img:"sealy-joy.jpg",leg:"Sealy Joy Intermediário",preco:"Solteiro R$ 1.049 · Solteirão R$ 1.396",tags:["sealy"],name:"Colchão Sealy Joy Molas Ensacadas Conforto Intermediário (Solteiro e Solteirão)"},
-  {cat:"colchao",top:true,img:"sealy-royal-foam-queen.jpg",tags:["sealy"],leg:"Sealy Royal Foam Látex Queen",preco:"R$ 2.798 no Pix",name:"Colchão Sealy Royal Foam Látex Queen (1,58 × 1,98 m)"},
-  {cat:"colchao",top:true,img:"sealy-miami.jpg",leg:"Sealy Miami Macio",preco:"Solteiro R$ 1.097 · Solteirão R$ 1.449",tags:["sealy"],name:"Colchão Sealy Miami Molas Ensacadas Macio (Solteiro e Solteirão)"},
-  {cat:"colchao",top:true,img:"probel-guarda-costas-king.jpg",leg:"Probel Guarda Costas King",preco:"R$ 4.998 no Pix",tags:["probel"],name:"Colchão Probel Espuma Firme com Gel Linha Guarda Costas + Box King (1,93 × 2,03 m)"},
-  {cat:"colchao",top:true,img:"herval-king.jpg",tags:["herval"],leg:"Herval Molas Firme + Box King",preco:"R$ 2.895 no Pix",name:"Colchão Herval de Molas Firme + Box King (1,93 × 2,03 m)"},
-  {cat:"colchao",top:true,img:"herval-king-box-2552.jpg",med:["king"],tags:["herval"],leg:"Herval Molas Firme + Box King",preco:"R$ 2.552 no Pix",name:"Colchão Herval de Molas Firme + Box King (1,93 × 2,03 m)"},
-  {cat:"colchao",top:true,img:"herval-king-1960.jpg",med:["king"],tags:["herval"],leg:"Herval Molas Firme King",preco:"R$ 1.960 no Pix",name:"Colchão Herval de Molas Firme King (1,93 × 2,03 m)"},
-  {cat:"colchao",top:true,img:"inducol-beauty-gel-solteirao.jpg",med:["solteirao"],tags:["inducol"],leg:"Inducol Beauty com gel Solteirão",preco:"R$ 1.399 no Pix",name:"Colchão Inducol Beauty molas ensacadas firme com gel Solteirão (1,08 × 1,98 m)"},
-  {cat:"colchao",top:true,img:"herval-inspiracion-solteirao.jpg",med:["solteirao"],tags:["herval"],selo:"Última peça",leg:"Herval Inspiracion Solteirão",preco:"R$ 1.599 no Pix",name:"Colchão Herval Inspiracion molas conforto intermediário Solteirão (última peça)"},
-  {cat:"colchao",top:true,img:"inducol-d33-visco-solteiro.jpg",med:["solteiro"],tags:["inducol"],selo:"Última peça",leg:"Espuma Smart Visco D33 Solteiro",preco:"R$ 849 no Pix",name:"Colchão de espuma Smart Visco D33 Solteiro (última peça)"},
-  {cat:"colchao",top:true,img:"inducol-wind-casal.jpg",med:["casal"],tags:["inducol"],selo:"Última peça",leg:"Inducol Wind Casal",preco:"R$ 1.188 no Pix",name:"Colchão Inducol Wind molas ensacadas conforto intermediário Casal (última peça)"},
-  {cat:"colchao",top:true,img:"espuma-d20-solteiro.jpg",med:["solteiro"],leg:"Espuma D20 Solteiro",preco:"R$ 199 no Pix",name:"Colchão de espuma D20 Solteiro (0,88 × 1,88 m), retirada na loja"},
-  {cat:"colchao",top:true,img:"herval-d45-solteiro.jpg",med:["solteiro"],tags:["herval"],leg:"Herval Espuma D45 Solteiro",preco:"R$ 997 no Pix",name:"Colchão de espuma Herval D45 Solteiro (0,88 × 1,88 m)"},
-  {cat:"colchao",top:true,img:"herval-casal.jpg",med:["casal"],tags:["herval"],leg:"Herval Molas Firme Casal",preco:"R$ 1.399 no Pix",name:"Colchão Herval de Molas Firme Casal (1,38 × 1,88 m)"},
-  {cat:"colchao",top:true,img:"kingkoil-queen.jpg",leg:"King Koil Hotelaria Queen",preco:"R$ 3.296 no Pix",tags:["king-koil"],name:"Colchão King Koil Hotelaria Dupla Face Queen"},
-  {cat:"colchao",top:true,img:"kingkoil-crystal-queen.jpg",leg:"King Koil Crystal Queen",preco:"R$ 10.345 no Pix",tags:["king-koil"],name:"Colchão Crystal com Látex Conforto Macio King Koil Queen"},
-  {cat:"colchao",top:true,img:"kingkoil-nanobionic-queen.jpg",med:["queen"],tags:["king-koil"],leg:"King Koil Látex Nanobionic Queen",preco:"R$ 14.845 no Pix",name:"Colchão King Koil com Látex e Tecnologia Nanobionic Queen (1,58 × 1,98 m)"},
-  {cat:"colchao",top:true,img:"kingkoil-diamond-king.jpg",med:["king"],tags:["king-koil"],leg:"King Koil Diamond King",preco:"R$ 10.715 no Pix",name:"Colchão com Látex Diamond King Koil King (1,93 × 2,03 m)"},
-  {cat:"colchao",top:true,img:"kingkoil-diamond-queen-2.jpg",med:["queen"],tags:["king-koil"],leg:"King Koil Diamond Queen",preco:"R$ 8.620 no Pix",name:"Colchão Diamond com Látex King Koil Queen"},
-  {cat:"colchao",top:true,img:"molas-firme-queen-699.jpg",med:["queen"],leg:"Colchão Molas Ensacadas Firme Queen",preco:"R$ 699 no Pix",name:"Colchão Molas Ensacadas Firme Queen (1,58 × 1,98 m)"}
+  {cat:"cabeceiras",top:true,img:"natal-cabeceira-dueto-queen.jpg",pbf:.41,med:["queen"],leg:"Cabeceira Dueto Linho Bege Real · Queen",preco:"R$ 699 no Pix",name:"Cabeceira Dueto Linho Bege Real Queen"},
+  {cat:"camas",top:true,img:"natal-molas-bicama-cabeceira-solteirao.jpg",pbf:.41,med:["solteirao"],leg:"Colchão de molas + Bicama + Cabeceira · Solteirão",preco:"R$ 3.349 no Pix",name:"Colchão de molas + Bicama + Cabeceira Solteirão"}
 ];
