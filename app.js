@@ -47,7 +47,7 @@ const brand=`<a class="brand" href="#/" aria-label="Início">${LOGO()}</a>`;
 const fmt=t=>esc(t).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
 const COND="Até 10x no cartão · Condições especiais no Pix";
 const HOME_VIDEOS=["video-black-resumo.mp4","video-black-esperar.mp4","video-box-bau-qualidade.mp4"];
-const PANEL=new Set(["molas-bau-queen-ecoflex-2698.jpg","herval-inspiracion-solteirao.jpg","inducol-d33-visco-solteiro.jpg","inducol-wind-casal.jpg","herval-d45-solteiro.jpg","espuma-d20-solteiro.jpg","inducol-beauty-gel-solteirao.jpg","beauty-cama-auxiliar-solteirao.jpg","beauty-bicama-bege-solteirao.jpg","inducol-casal-box-bege.jpg","inducol-casal-bege.jpg","colcha-floral-casal.jpg","herval-king-box-2552.jpg","herval-king-1960.jpg","kingkoil-diamond-king.jpg","kingkoil-diamond-queen-2.jpg","molas-firme-queen-699.jpg","travesseiro-visco-gel.jpg","herval-casal.jpg","colcha-dupla-face-casal-queen.jpg","cama-urban-queen.jpg","molas-bau-solteiro-solteirao.jpg", "molas-bau-casal-queen.jpg",  "molas-bau-king.jpg",   "inducol-hotelaria-solteiro.jpg", "hotelaria-solteiro.jpg", "kingkoil-solteiro.jpg", "simmons-casal.jpg",  "sealy-joy.jpg", "sealy-royal-foam-queen.jpg", "sealy-miami.jpg", "probel-guarda-costas-king.jpg", "herval-king.jpg", "kingkoil-queen.jpg", "kingkoil-crystal-queen.jpg", "kingkoil-nanobionic-queen.jpg",  "bicama-solteiro.jpg", "bicama-casal.jpg", "box-solteiro.jpg", "box-solteirao.jpg", "box-casal.jpg", "box-queen.jpg", "box-king.jpg", "coord-azul-solteiro.jpg", "coord-rose-solteiro.jpg", "coord3-azul-claro.jpg", "coord3-rosa-antigo.jpg", "travesseiro-pluma.jpg"]);
+const PANEL=new Set(["natal-colchao-box-presidencially-queen.jpg","natal-cabeceira-dueto-queen.jpg","natal-molas-bicama-cabeceira-solteirao.jpg","molas-bau-queen-ecoflex-2698.jpg","herval-inspiracion-solteirao.jpg","inducol-d33-visco-solteiro.jpg","inducol-wind-casal.jpg","herval-d45-solteiro.jpg","espuma-d20-solteiro.jpg","inducol-beauty-gel-solteirao.jpg","beauty-cama-auxiliar-solteirao.jpg","beauty-bicama-bege-solteirao.jpg","inducol-casal-box-bege.jpg","inducol-casal-bege.jpg","colcha-floral-casal.jpg","herval-king-box-2552.jpg","herval-king-1960.jpg","kingkoil-diamond-king.jpg","kingkoil-diamond-queen-2.jpg","molas-firme-queen-699.jpg","travesseiro-visco-gel.jpg","herval-casal.jpg","colcha-dupla-face-casal-queen.jpg","cama-urban-queen.jpg","molas-bau-solteiro-solteirao.jpg", "molas-bau-casal-queen.jpg",  "molas-bau-king.jpg",   "inducol-hotelaria-solteiro.jpg", "hotelaria-solteiro.jpg", "kingkoil-solteiro.jpg", "simmons-casal.jpg",  "sealy-joy.jpg", "sealy-royal-foam-queen.jpg", "sealy-miami.jpg", "probel-guarda-costas-king.jpg", "herval-king.jpg", "kingkoil-queen.jpg", "kingkoil-crystal-queen.jpg", "kingkoil-nanobionic-queen.jpg",  "bicama-solteiro.jpg", "bicama-casal.jpg", "box-solteiro.jpg", "box-solteirao.jpg", "box-casal.jpg", "box-queen.jpg", "box-king.jpg", "coord-azul-solteiro.jpg", "coord-rose-solteiro.jpg", "coord3-azul-claro.jpg", "coord3-rosa-antigo.jpg", "travesseiro-pluma.jpg"]);
 // Etiquetas (selo): o estilo de cada tipo fica só no style.css (bloco "ETIQUETAS"); mudou lá, mudou em todas as fotos
 const seloTipo=t=>/[úu]ltima|unic|única|somente/i.test(t)?"ultima":(/mostru/i.test(t)?"mostruario":"info");
 const seloHTML=(p,mini)=>p.selo?`<span class="selo t-${seloTipo(p.selo)}${mini?" mini":""}"><i>${esc(p.selo)}</i>${!mini&&p.selo2?`<small>${esc(p.selo2)}</small>`:""}</span>`:"";
@@ -80,7 +80,7 @@ function feedHTML(list,opts={}){
     const nc=cap(p)?"":" nocap";
     return p.video
       ?`<div class="slide vid${nc}" data-i="${i}" aria-label="${esc(p.name)}"><span class="frame"${st}>${seloHTML(p)}<video src="img/ofertas/${p.video}" poster="img/ofertas/${p.img}" muted loop playsinline preload="none"></video><button class="snd" aria-label="Ligar ou desligar o som"></button></span>${cap(p)}</div>`
-      :`<a class="slide${nc}" data-i="${i}" data-href="${waProd(p)}" target="_blank" rel="noopener" aria-label="${esc(p.name)}"><span class="frame${!p.url&&PANEL.has(p.img)?" pn":""}"${st}>${seloHTML(p)}${!p.url&&PANEL.has(p.img)?`<img class="pa" src="img/ofertas/c/${p.img}" alt="${esc(p.name)}"><img class="pb" src="img/ofertas/${p.img}" alt="">`:`<img class="fg" ${i<2?"":'loading="lazy"'} src="${imgFull(p)}" alt="${esc(p.name)}" style="object-position:${p.pos||"50% 50%"}">`}</span>${cap(p)}</a>`}).join("");
+      :`<a class="slide${nc}" data-i="${i}" data-href="${waProd(p)}" target="_blank" rel="noopener" aria-label="${esc(p.name)}"><span class="frame${!p.url&&PANEL.has(p.img)?" pn":""}"${p.pbf?` style="--pbf:${p.pbf}"`:st}>${seloHTML(p)}${!p.url&&PANEL.has(p.img)?`<img class="pa" src="img/ofertas/c/${p.img}" alt="${esc(p.name)}"><img class="pb" src="img/ofertas/${p.img}" alt="">`:`<img class="fg" ${i<2?"":'loading="lazy"'} src="${imgFull(p)}" alt="${esc(p.name)}" style="object-position:${p.pos||"50% 50%"}">`}</span>${cap(p)}</a>`}).join("");
   const ARW=d=>`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
   const car=`<section class="card car"><div class="track">${slides}</div><button class="nav prev" type="button" aria-label="Oferta anterior">${ARW("M5 15l7-7 7 7")}</button><button class="nav next" type="button" aria-label="Próxima oferta">${ARW("M5 9l7 7 7-7")}</button></section>`;
   const dm=(STORE.destaque||"").match(/^(.*?)(\d+)\s*%\s*(.*)$/);
@@ -88,12 +88,13 @@ function feedHTML(list,opts={}){
   const sp=(STORE.selo||"").split(" ");
   const seal=sp.length>=2?`<div class="seal"><small>${esc(sp[0])}</small><b>${esc(sp[1])}</b><small>${esc(sp.slice(2).join(" "))}</small></div>`:"";
   const puff=(l,t,dx,dl)=>`<i class="puff" style="left:${l}%;top:${t}%;--dx:${dx}px;animation-delay:${dl}s">${CLOUD}</i>`;
-  const intro=opts.intro?`<section class="card intro light v3"><div class="rig"><div class="swing"><i class="rope"></i><div class="tagbox tagscroll"><img class="tagimg" src="img/etiqueta-pendurada.webp" alt="Black Friday Pioneira">${puff(64,6,34,2.4)}${puff(76,16,50,3.9)}${puff(58,2,-18,5.4)}</div></div></div><div class="copy">${STORE.periodo?`<b class="when">${esc(STORE.periodo)}</b>`:""}${big}<span class="hair"></span>${STORE.subtitulo?`<p class="sub">${fmt(STORE.subtitulo)}</p>`:""}</div><div class="dock"><button class="cue" type="button" aria-label="Escolher o que procura"><span>Deslize para escolher</span><i class="ring"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></i></button></div></section>`:"";
+  const introNatal=opts.intro&&STORE.capaVideo?`<section class="card intro natalcap"><video src="img/ofertas/${STORE.capaVideo}" poster="img/ofertas/natal-capa.jpg" muted loop playsinline autoplay preload="auto"></video><div class="ncue"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></div></section>`:"";
+  const intro=introNatal||(opts.intro?`<section class="card intro light v3"><div class="rig"><div class="swing"><i class="rope"></i><div class="tagbox tagscroll"><img class="tagimg" src="img/etiqueta-pendurada.webp" alt="Black Friday Pioneira">${puff(64,6,34,2.4)}${puff(76,16,50,3.9)}${puff(58,2,-18,5.4)}</div></div></div><div class="copy">${STORE.periodo?`<b class="when">${esc(STORE.periodo)}</b>`:""}${big}<span class="hair"></span>${STORE.subtitulo?`<p class="sub">${fmt(STORE.subtitulo)}</p>`:""}</div><div class="dock"><button class="cue" type="button" aria-label="Escolher o que procura"><span>Deslize para escolher</span><i class="ring"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></i></button></div></section>`:"");
   const end=opts.closing?`<section class="card end"><div class="endbox">${LOGO("big")}<h3>Gostou?</h3><p>Veja todas as categorias<br>ou fale direto com a gente.</p><a class="ghost" href="#/categorias">Ver categorias</a><a class="ghost" href="#/loja">Conheça a Pioneira</a><a class="solid" target="_blank" rel="noopener" href="${wa("Olá! Vi o catálogo da Black Friday e gostaria de saber mais.")}">${WAI}Falar no WhatsApp</a></div></section>`:"";
   if(opts.home){
     const cov=c=>PANEL.has(c)?`img/ofertas/c/${c}`:`img/ofertas/t/${c}`;
     const vc=VITRINE.map(v=>{const n=inCat(v.key).length;return n?`<a class="vc2" href="#/c/${v.key}"><img src="${cov(v.cover)}" alt="" style="object-position:${v.pos||"50% 35%"}"><span><b>${esc(v.name)}</b><small>${n} ${n===1?"oferta":"ofertas"}</small></span><i class="go" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></i></a>`:""}).join("");
-    const MFOTO={solteiro:"kingkoil-solteiro.jpg",solteirao:"sealy-joy.jpg",casal:"simmons-casal.jpg",queen:"sealy-royal-foam-queen.jpg",king:"herval-king.jpg"};
+    const MFOTO={solteirao:"natal-molas-bicama-cabeceira-solteirao.jpg",queen:"natal-cabeceira-dueto-queen.jpg"};
     const mt=MEDIDAS.filter(m=>medList(m[0]).length).map(m=>{const l=medList(m[0]),n=l.length,f=MFOTO[m[0]]||l[0].img;return `<a class="mr3" href="#/c/medida-${m[0]}"><img src="${cov(f)}" alt="" loading="lazy"><span class="tx"><b>${m[1]}</b><em>${m[2]} m</em></span><small>${n}<br>${n===1?"oferta":"ofertas"}</small><i class="go" aria-hidden="true"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></i></a>`}).join("");
     const bc=CATEGORIES.filter(c=>c.group==="Marcas"&&visCat(c)&&inCat(c.key).length).map(c=>`<a class="mc2" href="#/c/${c.key}">${esc(c.name)}</a>`).join("");
     const ds=inCat("destaques").map((p,i)=>`<a class="mp" href="#/c/destaques/${i}" aria-label="${esc(p.leg||p.name)}"><img loading="lazy" src="${imgThumb(p)}" alt="" style="object-position:${p.pos||"50% 50%"}">${p.video?'<i class="pl"></i>':""}</a>`).join("");
@@ -121,7 +122,7 @@ function wireIntro(feed){
       const p=Math.max(0,Math.min(1,feed.scrollTop/(feed.clientHeight*.42)));
       introEl.style.setProperty("--p",p.toFixed(3));ticking=false})},{passive:true});
     // inclinação: giroscópio do celular (Android) ou mouse no computador
-    const ts=introEl.querySelector(".tagscroll");let tx=0,ty=0,cx=0,cy=0,base=null,raf=0;
+    const ts=introEl.querySelector(".tagscroll");if(!ts)return;let tx=0,ty=0,cx=0,cy=0,base=null,raf=0;
     const clamp=(v,m)=>Math.max(-m,Math.min(m,v));
     const loop=()=>{cx+=(tx-cx)*.12;cy+=(ty-cy)*.12;
       ts.style.setProperty("--ry",cx.toFixed(2)+"deg");ts.style.setProperty("--rx",cy.toFixed(2)+"deg");
@@ -206,14 +207,12 @@ function wireHomeVideos(feed){
   secs.forEach(c=>io.observe(c));
 }
 const ROUTES={
-  fim(){
-    const ig=STORE.instagram?`<a class="ghost" target="_blank" rel="noopener" href="https://instagram.com/${esc(STORE.instagram)}">Siga @${esc(STORE.instagram)}</a>`:"";
-    app.innerHTML=`<div class="view light fim"><div class="fimbox"><div class="fimlogo">${LOGO("big dk")}</div><div class="fimtag"><img src="img/etiqueta-pendurada.webp" alt="Black Friday Pioneira"></div><p class="fey">Black Friday Pioneira</p><h1>Obrigado!</h1><p class="ftxt">Foi uma das <b>maiores Black Friday</b> da Pioneira.<br>Obrigado a cada cliente que escolheu a gente.</p><span class="fhair"></span><p class="fsub">A Black Friday terminou. Fale com a gente pelo WhatsApp.</p><div class="facts"><a class="solid" target="_blank" rel="noopener" href="${wa("Olá! Vi o catálogo da Pioneira e gostaria de saber mais.")}">${WAI}Falar no WhatsApp</a>${ig}</div></div></div>`;
-  },
   home(toChoose){
-    app.innerHTML=`<div class="view dark onlight">${feedHTML([],{home:true,intro:true})}<header class="over">${brand}</header></div>`;
+    app.innerHTML=`<div class="view dark${STORE.capaVideo?"":" onlight"}">${feedHTML([],{home:true,intro:true})}<header class="over">${brand}</header></div>`;
     const feed=$(".feed"),hv=feed.closest(".view");wireIntro(feed);
     wireHomeVideos(feed);
+    if(STORE.capaVideo){let hk=0;feed.addEventListener("scroll",()=>{if(hk)return;hk=requestAnimationFrame(()=>{hk=0;hv.classList.toggle("onlight",feed.scrollTop>feed.clientHeight*.5)})},{passive:true});
+      const cv=feed.querySelector(".natalcap video");if(cv){cv.play().catch(()=>{});const io=new IntersectionObserver(es=>es.forEach(e=>{e.isIntersecting?cv.play().catch(()=>{}):cv.pause()}),{root:feed,threshold:.4});io.observe(cv)}}
     if(toChoose)requestAnimationFrame(()=>{const t=feed.querySelector(".mg");if(t)feed.scrollTop=t.closest(".card").offsetTop});
   },
   categorias(){ROUTES.home(true)},
@@ -242,7 +241,6 @@ const ROUTES={
   }
 };
 function route(){
-  if(STORE.encerrada){ROUTES.fim();return}
   {const h0=location.hash.replace(/^#\/?/,"").split("/");if(h0[0]==="c"&&h0[1])TRK(h0[1].indexOf("medida-")===0?"medida":"categoria",h0[1],null,true)}
   const h=location.hash.replace(/^#\/?/,"").split("/");
   if(h[0]==="categorias")ROUTES.categorias();
